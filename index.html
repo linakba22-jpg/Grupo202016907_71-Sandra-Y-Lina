@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sistema de Agua Cáqueza</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .page-content { display: none; }
+  .page-content.active { display: block; }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#137fec",
+          "background-light": "#f6f7f8",
+          "background-dark": "#101922",
+          "success": "#28a745",
+          "warning": "#ffc107",
+          "danger": "#dc3545",
+          "light-text": "#111418",
+          "dark-text": "#f6f7f8",
+          "light-text-secondary": "#617589",
+          "dark-text-secondary": "#9fb1c5",
+          "light-border": "#dbe0e6",
+          "dark-border": "#2c3e50"
+        },
+        fontFamily: {
+          "display": ["Public Sans", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="flex h-screen">
+  <!-- Sidebar -->
+  <aside class="flex h-full w-64 shrink-0 flex-col justify-between border-r border-light-border bg-white p-4 dark:border-dark-border dark:bg-background-dark">
+    <div class="flex flex-col gap-4">
+      <div class="flex items-center gap-3 px-3">
+        <span class="material-symbols-outlined text-primary text-3xl">water_drop</span>
+        <div class="flex flex-col">
+          <h1 class="text-base font-bold text-light-text dark:text-dark-text">Agua Cáqueza</h1>
+          <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Panel de Control</p>
+        </div>
+      </div>
+      <nav class="mt-4 flex flex-col gap-2">
+        <a class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 cursor-pointer" data-page="dashboard">
+          <span class="material-symbols-outlined">dashboard</span>
+          <p class="text-sm font-medium">Vista General</p>
+        </a>
+        <a class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 cursor-pointer" data-page="historico">
+          <span class="material-symbols-outlined">analytics</span>
+          <p class="text-sm font-medium">Análisis Histórico</p>
+        </a>
+        <a class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 cursor-pointer" data-page="horarios">
+          <span class="material-symbols-outlined">schedule</span>
+          <p class="text-sm font-medium">Horarios de Suministro</p>
+        </a>
+        <a class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 cursor-pointer" data-page="reportes">
+          <span class="material-symbols-outlined">summarize</span>
+          <p class="text-sm font-medium">Generador de Reportes</p>
+        </a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-1">
+      <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-light-text-secondary hover:bg-black/5 dark:text-dark-text-secondary dark:hover:bg-white/5 cursor-pointer">
+        <span class="material-symbols-outlined">settings</span>
+        <p class="text-sm font-medium">Configuración</p>
+      </a>
+      <a class="flex items-center gap-3 rounded-lg px-3 py-2 text-light-text-secondary hover:bg-black/5 dark:text-dark-text-secondary dark:hover:bg-white/5 cursor-pointer">
+        <span class="material-symbols-outlined">help</span>
+        <p class="text-sm font-medium">Ayuda</p>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex w-full flex-col overflow-y-auto">
+    <!-- Header -->
+    <header class="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-light-border bg-white/80 px-8 backdrop-blur-sm dark:border-dark-border dark:bg-background-dark/80">
+      <h2 id="page-title" class="text-lg font-bold text-light-text dark:text-dark-text">Vista General</h2>
+      <div class="flex items-center gap-4">
+        <button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full text-light-text-secondary hover:bg-black/5 dark:text-dark-text-secondary dark:hover:bg-white/5">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <div class="aspect-square size-10 rounded-full bg-gradient-to-br from-primary to-blue-600"></div>
+      </div>
+    </header>
+
+    <!-- Dashboard Page -->
+    <main id="dashboard" class="page-content active flex-1 p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <p class="text-3xl font-black tracking-tight text-light-text dark:text-dark-text">Vista General del Sistema Hídrico</p>
+          <p class="text-base text-light-text-secondary dark:text-dark-text-secondary">Métricas clave del estado y pureza del agua en tiempo real.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white px-3 text-light-text shadow-sm dark:bg-dark-border dark:text-dark-text">
+            <p class="text-sm font-medium">Últimas 24 horas</p>
+          </button>
+          <button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent px-3 text-light-text-secondary hover:bg-black/5 dark:text-dark-text-secondary dark:hover:bg-white/5">
+            <p class="text-sm font-medium">Últimos 7 días</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-xl border border-danger/50 bg-danger/5 p-5 dark:border-danger/60 dark:bg-danger/10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-danger text-3xl">warning</span>
+            <div>
+              <h3 class="text-lg font-bold text-light-text dark:text-dark-text">Alerta Crítica Activa</h3>
+              <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Se requiere atención inmediata en las siguientes áreas.</p>
+            </div>
+          </div>
+          <button class="flex h-9 items-center justify-center gap-x-2 rounded-lg bg-danger px-4 text-sm font-medium text-white hover:bg-danger/90">
+            Ver detalles
+          </button>
+        </div>
+        <div class="mt-4 grid grid-cols-1 gap-4 border-t border-danger/20 pt-4 md:grid-cols-2 lg:grid-cols-3">
+          <div class="flex items-start gap-3 rounded-lg bg-white/50 p-3 dark:bg-black/20">
+            <span class="material-symbols-outlined mt-1 text-danger">water_pump</span>
+            <div>
+              <p class="font-semibold text-light-text dark:text-dark-text">Nivel de cloro bajo</p>
+              <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Vereda Río Negro - Sistema registra niveles por debajo del mínimo.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-lg bg-white/50 p-3 dark:bg-black/20">
+            <span class="material-symbols-outlined mt-1 text-warning">speed</span>
+            <div>
+              <p class="font-semibold text-light-text dark:text-dark-text">Baja presión</p>
+              <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Zona Centro - Presión inestable, posible impacto.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-lg bg-white/50 p-3 dark:bg-black/20">
+            <span class="material-symbols-outlined mt-1 text-warning">science</span>
+            <div>
+              <p class="font-semibold text-light-text dark:text-dark-text">Turbidez alta</p>
+              <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Planta Principal - Aumento en turbidez detectado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex flex-col gap-2 rounded-xl border border-light-border bg-white p-5 dark:border-dark-border dark:bg-background-dark">
+          <p class="text-base font-medium text-light-text-secondary dark:text-dark-text-secondary">Calidad del Agua (ICA)</p>
+          <p class="text-3xl font-bold tracking-tight text-light-text dark:text-dark-text">92 - Buena</p>
+          <p class="flex items-center gap-1 text-sm font-medium text-success">
+            <span class="material-symbols-outlined text-base">trending_up</span>
+            +1.2%
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 rounded-xl border border-light-border bg-white p-5 dark:border-dark-border dark:bg-background-dark">
+          <p class="text-base font-medium text-light-text-secondary dark:text-dark-text-secondary">Nivel de Reservorios</p>
+          <p class="text-3xl font-bold tracking-tight text-light-text dark:text-dark-text">85%</p>
+          <p class="flex items-center gap-1 text-sm font-medium text-danger">
+            <span class="material-symbols-outlined text-base">trending_down</span>
+            -0.5%
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 rounded-xl border border-light-border bg-white p-5 dark:border-dark-border dark:bg-background-dark">
+          <p class="text-base font-medium text-light-text-secondary dark:text-dark-text-secondary">Presión Promedio (PSI)</p>
+          <p class="text-3xl font-bold tracking-tight text-light-text dark:text-dark-text">55</p>
+          <p class="flex items-center gap-1 text-sm font-medium text-success">
+            <span class="material-symbols-outlined text-base">trending_up</span>
+            +2.0%
+          </p>
+        </div>
+        <div class="flex flex-col gap-2 rounded-xl border border-light-border bg-white p-5 dark:border-dark-border dark:bg-background-dark">
+          <p class="text-base font-medium text-light-text-secondary dark:text-dark-text-secondary">Consumo Total (m³)</p>
+          <p class="text-3xl font-bold tracking-tight text-light-text dark:text-dark-text">1,230</p>
+          <p class="flex items-center gap-1 text-sm font-medium text-success">
+            <span class="material-symbols-outlined text-base">trending_up</span>
+            +5.8%
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Análisis Histórico Page -->
+    <main id="historico" class="page-content flex-1 p-8">
+      <div class="mb-8">
+        <p class="text-3xl font-black tracking-tight text-light-text dark:text-dark-text">Análisis Histórico de Calidad del Agua</p>
+        <p class="text-base text-light-text-secondary dark:text-dark-text-secondary mt-2">Municipio de Cáqueza</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+        <div class="lg:col-span-1 bg-white dark:bg-gray-800/50 p-6 rounded-xl border border-light-border dark:border-dark-border">
+          <h3 class="text-light-text dark:text-dark-text text-lg font-bold mb-6">Filtros</h3>
+          <div class="space-y-6">
+            <div>
+              <p class="text-light-text dark:text-dark-text text-base font-medium pb-2">Rango de Fechas</p>
+              <div class="grid grid-cols-2 gap-3">
+                <input class="form-input w-full rounded-lg h-11 border border-light-border dark:border-dark-border bg-white dark:bg-gray-700 text-sm px-3" type="date" value="2023-01-01"/>
+                <input class="form-input w-full rounded-lg h-11 border border-light-border dark:border-dark-border bg-white dark:bg-gray-700 text-sm px-3" type="date" value="2023-12-31"/>
+              </div>
+            </div>
+            <div>
+              <p class="text-light-text dark:text-dark-text text-base font-medium pb-2">Parámetros</p>
+              <div class="space-y-2">
+                <label class="flex items-center gap-2 text-sm">
+                  <input checked class="form-checkbox rounded text-primary" type="checkbox"/> pH
+                </label>
+                <label class="flex items-center gap-2 text-sm">
+                  <input checked class="form-checkbox rounded text-primary" type="checkbox"/> Turbidez
+                </label>
+                <label class="flex items-center gap-2 text-sm">
+                  <input class="form-checkbox rounded text-primary" type="checkbox"/> Cloro Residual
+                </label>
+              </div>
+            </div>
+            <button class="w-full rounded-lg h-11 bg-primary text-white text-sm font-bold hover:bg-primary/90">
+              Aplicar Filtros
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 bg-white dark:bg-gray-800/50 p-6 rounded-xl border border-light-border dark:border-dark-border">
+          <h3 class="text-light-text dark:text-dark-text text-lg font-bold mb-4">Evolución de pH y Turbidez</h3>
+          <div class="h-96 flex items-center justify-center bg-light-border/20 dark:bg-dark-border/20 rounded-lg">
+            <p class="text-light-text-secondary dark:text-dark-text-secondary">Gráfico de tendencias históricos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-gray-800/50 p-6 rounded-xl border border-light-border dark:border-dark-border">
+          <div class="flex items-center gap-4">
+            <div class="size-12 rounded-full bg-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary">science</span>
+            </div>
+            <div>
+              <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Promedio de pH</p>
+              <p class="text-3xl font-bold text-light-text dark:text-dark-text">7.2</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800/50 p-6 rounded-xl border border-light-border dark:border-dark-border">
+          <div class="flex items-center gap-4">
+            <div class="size-12 rounded-full bg-warning/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning">water_drop</span>
+            </div>
+            <div>
+              <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Pico de Turbidez</p>
+              <p class="text-3xl font-bold text-light-text dark:text-dark-text">5.8 NTU</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-gray-800/50 p-6 rounded-xl border border-light-border dark:border-dark-border">
+          <div class="flex items-center gap-4">
+            <div class="size-12 rounded-full bg-danger/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-danger">error</span>
+            </div>
+            <div>
+              <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Cloro Residual</p>
+              <p class="text-3xl font-bold text-light-text dark:text-dark-text">0.1 mg/L</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Horarios Page -->
+    <main id="horarios" class="page-content flex-1 p-8">
+      <div class="flex flex-wrap justify-between gap-4 mb-6">
+        <div class="flex flex-col gap-2">
+          <p class="text-3xl font-black tracking-tight text-light-text dark:text-dark-text">Horarios de Suministro por Sector</p>
+          <p class="text-base text-light-text-secondary dark:text-dark-text-secondary">Seleccione su sector para ver los días y horas de servicio.</p>
+        </div>
+        <div class="flex items-center gap-2 text-sm text-light-text-secondary dark:text-dark-text-secondary">
+          <span class="material-symbols-outlined">update</span>
+          <span>Última actualización: 12 de Julio, 2024</span>
+        </div>
+      </div>
+
+      <div class="bg-warning/20 border border-warning rounded-lg p-4 flex items-center gap-3 mb-6">
+        <span class="material-symbols-outlined text-warning text-2xl">campaign</span>
+        <p class="text-sm font-medium"><strong>Aviso:</strong> Mantenimientos programados en el Sector C el próximo viernes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="md:col-span-2 h-96 bg-light-border/20 dark:bg-dark-border/20 rounded-lg flex items-center justify-center border border-light-border dark:border-dark-border">
+          <p class="text-light-text-secondary dark:text-dark-text-secondary">Mapa de sectores</p>
+        </div>
+
+        <div class="md:col-span-1 flex flex-col gap-6">
+          <div class="flex gap-2 flex-wrap">
+            <button class="h-9 px-4 rounded-full bg-primary/20 text-primary text-sm font-medium">Sector A</button>
+            <button class="h-9 px-4 rounded-full bg-white dark:bg-gray-800 border border-light-border dark:border-dark-border text-sm font-medium hover:bg-light-border/20">Sector B</button>
+            <button class="h-9 px-4 rounded-full bg-white dark:bg-gray-800 border border-light-border dark:border-dark-border text-sm font-medium hover:bg-light-border/20">Sector C</button>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-light-border dark:border-dark-border">
+            <h3 class="text-xl font-bold mb-1 text-light-text dark:text-dark-text">Sector A</h3>
+            <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary mb-4">Barrios: Centro, La Palma, El Progreso</p>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary">calendar_month</span>
+                <div>
+                  <p class="font-semibold text-light-text dark:text-dark-text">Días de Servicio</p>
+                  <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">Lunes, Miércoles y Viernes</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary">schedule</span>
+                <div>
+                  <p class="font-semibold text-light-text dark:text-dark-text">Horario</p>
+                  <p class="text-sm text-light-text-secondary dark:text-dark-text-secondary">8:00 AM - 5:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Reportes Page -->
+    <main id="reportes" class="page-content flex-1 p-8">
+      <div class="flex flex-wrap justify-between gap-3 pb-6 border-b border-light-border dark:border-dark-border mb-8">
+        <div class="flex flex-col gap-2">
+          <p class="text-3xl font-black tracking-tight text-light-text dark:text-dark-text">Generador de Informes</p>
+          <p class="text-base text-light-text-secondary dark:text-dark-text-secondary">Configure y genere reportes detallados del sistema.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="flex items-center gap-2 rounded-lg border border-light-border dark:border-dark-border px-4 py-2 text-sm font-semibold hover:bg-light-border/20">
+            <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+            Exportar PDF
+          </button>
+          <button class="flex items-center gap-2 rounded-lg border border-light-border dark:border-dark-border px-4 py-2 text-sm font-semibold hover:bg-light-border/20">
+            <span class="material-symbols-outlined text-base">receipt_long</span>
+            Exportar Excel
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div class="lg:col-span-1 bg-white dark:bg-gray-800 p-6 rounded-xl border border-light-border dark:border-dark-border">
+          <h3 class="text-lg font-bold mb-6 text-light-text dark:text-dark-text">Configuración</h3>
+          <div class="space-y-6">
+            <div>
+              <p class="text-base font-medium mb-2 text-light-text dark:text-dark-text">Tipo de Reporte</p>
+              <select class="form-select w-full rounded-lg h-12 border border-light-border dark:border-dark-border bg-white dark:bg-gray-700 px-4">
+                <option>Calidad del Agua</option>
+                <option>Consumo por Sector</option>
+                <option>Estado de la Red</option>
+              </select>
+            </div>
+            <div>
+              <p class="text-base font-medium mb-2 text-light-text dark:text-dark-text">Parámetros</p>
+              <div class="space-y-2">
+                <label class="flex items-center gap-2 text-sm">
+                  <input checked class="form-checkbox rounded text-primary" type="checkbox"/> pH
+                </label>
+                <label class="flex items-center gap-2 text-sm">
+                  <input checked class="form-checkbox rounded text-primary" type="checkbox"/> Cloro
+                </label>
+                <label class="flex items-center gap-2 text-sm">
+                  <input checked class="form-checkbox rounded text-primary" type="checkbox"/> Turbidez
+                </label>
+              </div>
+            </div>
+            <button class="w-full flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-bold text-white hover:bg-primary/90">
+              <span class="material-symbols-outlined">summarize</span>
+              Generar Reporte
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 bg-white dark:bg-gray-800 p-6 rounded-xl border border-light-border dark:border-dark-border">
+          <h4 class="text-lg font-semibold mb-4 text-light-text dark:text-dark-text">Reporte de Calidad del Agua</h4>
+          <div class="h-80 flex items-center justify-center bg-light-border/20 dark:bg-dark-border/20 rounded-lg mb-6">
+            <p class="text-light-text-secondary dark:text-dark-text-secondary">Visualización de datos</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-light-border/20 dark:bg-dark-border/20">
+                <tr>
+                  <th class="px-6 py-3 text-left">Fecha</th>
+                  <th class="px-6 py-3 text-left">Ubicación</th>
+                  <th class="px-6 py-3 text-center">pH</th>
+                  <th class="px-6 py-3 text-center">Cloro</th>
+                  <th class="px-6 py-3 text-left">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-border dark:divide-dark-border">
+                <tr>
+                  <td class="px-6 py-4">15/07/2024</td>
+                  <td class="px-6 py-4">Planta Central</td>
+                  <td class="px-6 py-4 text-center">7.2</td>
+                  <td class="px-6 py-4 text-center">0.8</td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center rounded-full bg-success/20 px-2.5 py-0.5 text-xs font-medium text-success">Normal</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-link');
+  const pages = document.querySelectorAll('.page-content');
+  const pageTitle = document.getElementById('page-title');
+  
+  const pageTitles = {
+    'dashboard': 'Vista General',
+    'historico': 'Análisis Histórico',
+    'horarios': 'Horarios de Suministro',
+    'reportes': 'Generador de Reportes'
+  };
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const pageId = link.getAttribute('data-page');
+      
+      navLinks.forEach(l => {
+        l.classList.remove('bg-primary/10', 'text-primary');
+        l.classList.add('text-light-text-secondary', 'hover:bg-black/5');
+      });
+      
+      link.classList.add('bg-primary/10', 'text-primary');
+      link.classList.remove('text-light-text-secondary', 'hover:bg-black/5');
+      
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      
+      pageTitle.textContent = pageTitles[pageId];
+    });
+  });
+
+  navLinks[0].classList.add('bg-primary/10', 'text-primary');
+</script>
+</body>
+</html>
